@@ -1,37 +1,43 @@
-const container = document.querySelector('#container');
-function createGrid(size)
-{
-    container.innerHTML='';
-    squaresize=960/size;
-    for(i=0;i<size*size;i++)
-        {
-            
-            const grid=document.createElement('div');
-            grid.classList.add('grid');
-            grid.style.height=`${squaresize}px`;
-            grid.style.width=`${squaresize}px`;
-            grid.addEventListener('mouseenter',()=>{
-                grid.style.backgroundColor='black';
-            });
-            container.appendChild(grid);
-            
-    }
+function clearGrid() {
+    gridContainer.innerHTML = "";
+}
 
-    
-}
-function promptuser(){
-    const button=document.querySelector('#reset');
-    button.addEventListener('click',()=>{
-    let size=prompt("Enter the number of squares per side for the new grid (max 100): ");
-    size=Number(size);
-    if(size>0 && size<=100)
-    {
-        createGrid(size);
+function createGrid(size) {
+    for (let i = 0; i < size; i++) {
+        const gridRow = document.createElement("div");
+        gridRow.classList.add("grid-row");
+        for (let j = 0; j < size; j++) {
+            let box = document.createElement("div");
+            box.classList.add("box");
+            box.addEventListener("mouseenter", () => box.style.backgroundColor = "black");
+            gridRow.appendChild(box);
+        }
+        gridContainer.appendChild(gridRow);
     }
-    else
-    {
-        alert("Invalid input! Please enter a number between 1 and 100.");
-        promptuser();
-    }
-});
 }
+
+const container = document.createElement("div");
+container.classList.add("container");
+document.body.appendChild(container);
+
+const btn = document.createElement("button");
+btn.textContent = "Change Grid Size";
+container.appendChild(btn);
+btn.addEventListener("click", () => {
+    let size = prompt("Enter grid size (1-100):");
+    while (size < 1 || size > 100) {
+        size = prompt("Enter a valid grid size (1-100):");
+        if (size === null) {
+            size = 16;
+            break;
+        }
+    }
+    clearGrid();
+    createGrid(size);
+})
+
+const gridContainer = document.createElement("div");
+gridContainer.classList.add("grid-container");
+container.appendChild(gridContainer);
+
+createGrid(16);
